@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d2bd8">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<title>DeskGrid privacy</title>
+<meta name="description" content="What DeskGrid keeps, where, and what it counts.">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:17px/1.65 Inter,-apple-system,system-ui,sans-serif;background:light-dark(#fff,#0d0e18);color:light-dark(#14110f,#eceef6)}
+main{max-width:720px;margin:0 auto;padding:48px 22px 80px}
+h1,h2{font-family:Spectral,Georgia,serif;line-height:1.15}h1{font-size:40px;margin:0 0 6px}h2{font-size:24px;margin:34px 0 6px}
+a{color:light-dark(#1d2bd8,#9ea8ff)}.dim{color:light-dark(#5b5f6b,#a3a8ba)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">← DeskGrid</a></p>
+<h1>Privacy</h1>
+<p class="dim">Last updated December 8, 2026. Applies to the DeskGrid website, the web app and the installed app (including the Microsoft Store version).</p>
+
+<h2>Your list stays on your device</h2>
+<p>DeskGrid has no accounts and no server for your data. The items, notes, owners and dates you enter
+are saved only in your own browser or app storage on that device. We can't see them, and they are never
+sent to us. If you clear your browser data or uninstall the app, that copy is gone, so use
+<strong>Export</strong> (JSON or CSV) to back up or move your list.</p>
+
+<h2>What we count</h2>
+<p>We use <a href="https://www.goatcounter.com/">GoatCounter</a> to count visits without cookies and without
+personal data. It records page views and a few button events (opening the app, opening the unlock window,
+clicking a checkout button, a license key being accepted, downloading a free template), plus a short tag in the link you came from, such as
+<code>?ref=app</code>. It never receives your list, notes or anything you type.</p>
+
+<h2>Offline copy of the app</h2>
+<p>The installed app keeps a copy of its own files (pages, styles, scripts, icons) so it can open offline.
+That copy holds no personal data.</p>
+
+<h2>Chrome extension</h2>
+<p>The DeskGrid Chrome extension keeps your list in that browser's own storage, the same way as the website.
+It sends no visit counts, no fonts and no list data. The one exception: if you paste a license key, it is sent
+to Gumroad's license check to confirm it, the same as on the website. Its only permission, <em>search</em>, lets the
+search box on the new tab page use your browser's default search engine. Removing the extension removes its list,
+so export a backup first if you want to keep it.</p>
+
+<h2>Payments</h2>
+<p>Payments are handled by <a href="https://gumroad.com/">Gumroad</a>. When you buy an unlock, you pay on
+Gumroad's checkout page; DeskGrid never sees or stores your card details. Gumroad's own privacy policy
+covers your purchase and receipt.</p>
+<p>When you paste a license key in the app, your browser sends that key (and nothing else) to Gumroad's
+license check at <code>api.gumroad.com</code> to confirm it. The key is then kept in your browser so the
+unlock stays on. Your list is never sent.</p>
+
+<h2>Other services</h2>
+<p>Pages load fonts from Google Fonts, which sees a normal web request from your browser (like any website).</p>
+
+<h2>Questions</h2>
+<p>Open an issue on <a href="https://github.com/nlaps33/deskgrid/issues">DeskGrid's GitHub page</a>.</p>
+
+<p class="dim">DeskGrid is an organization and workflow aid, not legal, survey, engineering or other professional advice.</p>
+</main>
+</body>
+</html>
