@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d2bd8">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<title>Free daily follow-up sheet + 6 job checklists · DeskGrid</title>
+<meta name="description" content="Free Excel / Google Sheets follow-up sheet that marks who needs a call today, plus 6 printable job checklists. No sign-up, no email.">
+<meta property="og:title" content="Free daily follow-up sheet + 6 job checklists">
+<meta property="og:description" content="Marks who needs a call today. Excel or Google Sheets, plus a printable PDF. No sign-up.">
+<meta property="og:image" content="https://nlaps33.github.io/deskgrid/free/preview-daily.jpg">
+<style>
+:root{color-scheme:light;--blue:#1d2bd8;--lime:#e3ff7a;--ink:#14110f;--dim:#5b5f6b;--line:#e2e4ec}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 Inter,-apple-system,system-ui,sans-serif;background:#f3f4f8;color:var(--ink)}
+header{background:var(--blue);color:#fff;padding:52px 22px 44px}
+.in{max-width:900px;margin:0 auto}
+.tag{display:inline-block;background:var(--lime);color:var(--ink);font-weight:700;font-size:13px;letter-spacing:.06em;padding:5px 14px;border-radius:99px}
+h1{font-family:Spectral,Georgia,serif;font-size:44px;line-height:1.1;margin:14px 0 10px}
+header p{color:#dfe3ff;margin:0;max-width:640px}
+main{max-width:900px;margin:0 auto;padding:34px 22px 70px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h2{font-family:Spectral,Georgia,serif;font-size:22px;margin:0 0 6px}
+.card p{margin:0 0 14px;color:var(--dim);font-size:15px}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:99px}
+.btn:hover{background:#1622a8}
+h3{font-family:Spectral,Georgia,serif;font-size:24px;margin:38px 0 8px}
+ol li{margin:4px 0}
+.prev{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.prev img{width:100%;border-radius:14px;border:1px solid var(--line)}
+.app{margin-top:38px;background:var(--lime);border-radius:18px;padding:22px}
+.app a{color:var(--blue);font-weight:600}
+.fine{margin-top:34px;color:var(--dim);font-size:13px}
+a{color:var(--blue)}
+@media(max-width:560px){h1{font-size:34px}.prev{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<p><a href="index.html" style="color:#fff">← DeskGrid</a></p>
+<span class="tag">FREE · NO SIGN-UP · NO EMAIL</span>
+<h1>Daily follow-up sheet + 6 job checklists</h1>
+<p>A sheet that marks who needs a call today, and printable checklists for the follow-ups that come up on every job.</p>
+</div></header>
+<main>
+<div class="dl">
+  <div class="card">
+    <h2>Follow-up sheet</h2>
+    <p>Excel or Google Sheets. Marks a row CALL TODAY, counts them, status drop-down, filter, example row.</p>
+    <a class="btn" id="dl-xlsx" href="free/DeskGrid-daily-follow-up-sheet.xlsx" download>Download .xlsx</a>
+  </div>
+  <div class="card">
+    <h2>Daily check + checklists</h2>
+    <p>Printable PDF, 3 pages: a "today's five" sheet and 6 job checklists with standard notes and watch-outs.</p>
+    <a class="btn" id="dl-pdf" href="free/DeskGrid-follow-up-checklists.pdf" download>Download PDF</a>
+  </div>
+</div>
+
+<h3>The rule the sheet uses</h3>
+<ol>
+  <li>Waiting on a reply 3 or more days.</li>
+  <li>Check-in date has passed.</li>
+  <li>Due today.</li>
+</ol>
+<p>Closed rows never count. Each morning, filter to CALL TODAY, take the top five and call them first.
+For Google Sheets: <strong>File → Import → Upload</strong> the .xlsx.</p>
+
+<div class="prev">
+  <img src="free/preview-daily.jpg" alt="Daily follow-up check sheet preview" loading="lazy">
+  <img src="free/preview-checklists.jpg" alt="Six job checklists preview" loading="lazy">
+</div>
+
+<div class="app">
+  <strong>Want a board that picks the five for you?</strong> DeskGrid does the same thing in your browser,
+  free up to 15 items, no sign-up. <a href="app.html" id="open-app">Open the sample board →</a>
+</div>
+
+<p class="fine">The example row is made up. An organization and workflow aid, not legal, survey, engineering or
+other professional advice. <a href="privacy.html">Privacy</a></p>
+</main>
+<script type="module">
+import { startAnalytics, track } from "./js/analytics.js";
+startAnalytics();
+for (const [id, ev] of [["dl-xlsx", "download-xlsx"], ["dl-pdf", "download-pdf"]])
+  document.getElementById(id).addEventListener("click", () => track(ev));
+</script>
+</body>
+</html>
