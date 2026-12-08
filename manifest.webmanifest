@@ -1,0 +1,26 @@
+{
+  "id": "deskgrid",
+  "name": "DeskGrid: team follow-up board",
+  "short_name": "DeskGrid",
+  "description": "See the five follow-ups that need a call today. Every open item, owner and next step on one screen. Runs on your device: no account, no server.",
+  "start_url": "./app.html?ref=app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d2bd8",
+  "lang": "en",
+  "dir": "ltr",
+  "orientation": "any",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screenshots/wide-board.png", "sizes": "1366x768", "type": "image/png", "form_factor": "wide", "label": "Needs attention queue and master grid (sample data is made up)" },
+    { "src": "screenshots/wide-drawer.png", "sizes": "1366x768", "type": "image/png", "form_factor": "wide", "label": "Open an item, log the call" },
+    { "src": "screenshots/wide-topic.png", "sizes": "1366x768", "type": "image/png", "form_factor": "wide", "label": "Topic checklist comes up with the item" },
+    { "src": "screenshots/narrow-board.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Works on a phone too" }
+  ]
+}
