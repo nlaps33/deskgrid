@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d2bd8">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<title>Follow-up tracker spreadsheet: the formula that marks today's calls · DeskGrid</title>
+<meta name="description" content="Build a follow-up tracker in Excel or Google Sheets: seven columns and one formula that marks CALL TODAY when a row has waited 3+ days or its check-in date has come. Copy the formula or get the free sheet.">
+<link rel="canonical" href="https://nlaps33.github.io/deskgrid/guides/follow-up-tracker-spreadsheet.html">
+<meta property="og:title" content="Follow-up tracker spreadsheet: one formula marks today's calls">
+<meta property="og:description" content="Seven columns, one formula, works in Excel and Google Sheets. Or get the free sheet.">
+<meta property="og:image" content="https://nlaps33.github.io/deskgrid/free/preview-daily.jpg">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header><div class="in">
+<p><a href="../index.html">← DeskGrid</a> · <a href="index.html">Guides</a></p>
+<span class="tag">GUIDE · EXCEL + GOOGLE SHEETS</span>
+<h1>Follow-up tracker spreadsheet: one formula marks today's calls</h1>
+<p>Build it yourself in ten minutes, or download the finished sheet. Either way, the sheet tells you who to call
+instead of you scanning every row.</p>
+</div></header>
+<main>
+
+<h2>1. Seven columns, in this order</h2>
+<table>
+<tr><th>Column</th><th>Heading</th><th>What goes in it</th></tr>
+<tr><td>A</td><td>Item</td><td>What it's about</td></tr>
+<tr><td>B</td><td>Owner</td><td>Who makes the call</td></tr>
+<tr><td>C</td><td>Status</td><td>New, In progress, Waiting on reply, Needs follow-up, Scheduled, Closed</td></tr>
+<tr><td>D</td><td>Last touch</td><td>Date of the last call, text or email</td></tr>
+<tr><td>E</td><td>Waiting since</td><td>Date you started waiting on their answer</td></tr>
+<tr><td>F</td><td>Next step</td><td>The very next action</td></tr>
+<tr><td>G</td><td>Check-in / due</td><td>Date you'll follow up</td></tr>
+</table>
+<p class="dim">Tip: make column C a drop-down (Excel: Data → Data Validation → List; Google Sheets: Insert →
+Drop-down) so "waiting" is always spelled the same way. The formula depends on it.</p>
+
+<h2>2. The formula (column H, "Call today?")</h2>
+<p>Put this in H2, then fill it down. It works the same in Excel and Google Sheets.</p>
+<pre>=IF(OR(A2="",C2="Closed"),"",IF(OR(AND(C2="Waiting on reply",E2&lt;&gt;"",TODAY()-E2&gt;=3),AND(G2&lt;&gt;"",G2&lt;=TODAY())),"CALL TODAY",""))</pre>
+<p>In plain words: skip blank and closed rows. Mark <strong>CALL TODAY</strong> when the row is waiting on a
+reply and has waited 3 or more days, or when its check-in date is today or already past.</p>
+<p>To count them, put this in any spare cell: <code>=COUNTIF(H2:H500,"CALL TODAY")</code></p>
+<p>Change the <code>3</code> to fit how fast your customers usually answer.</p>
+
+<h2>3. The daily routine</h2>
+<ol>
+  <li>Open the sheet and filter column H to CALL TODAY.</li>
+  <li>Call the top five first.</li>
+  <li>After each call, update <em>Last touch</em>, and set a new <em>Check-in / due</em> date. If you're still
+    waiting, reset <em>Waiting since</em> to today.</li>
+  <li>When it's done, set the status to Closed. It drops off the list for good.</li>
+</ol>
+
+<h2>Common snags</h2>
+<h3>The formula marks nothing</h3>
+<p>Dates typed as text don't count. If a date sits on the left of its cell, it's text: retype it (in Excel,
+<strong>Ctrl+;</strong> enters today). Also check the status is spelled exactly "Waiting on reply".</p>
+<h3>It doesn't update during the day</h3>
+<p>Excel recalculates <code>TODAY()</code> when the file opens; press F9 to refresh. Google Sheets refreshes on
+its own.</p>
+
+<div class="cta">
+  <strong>Skip the building:</strong> the free sheet has these columns, this formula, the drop-down, a filter and a
+  made-up example row, plus six printable job checklists. No sign-up, no email.
+  <br><a class="btn" href="../free.html">Get the free sheet</a>
+  <br><br>Past a few dozen rows, the DeskGrid board does the same sorting without formulas, logs a voicemail
+  in one click, and takes your rows pasted straight from the sheet. Free up to 15 open items.
+  <a href="../app.html">Open the sample board →</a>
+</div>
+
+<p class="more">More guides: <a href="contractor-callback-tracker.html">Contractor callback tracker</a> ·
+<a href="job-follow-up-checklist.html">Job follow-up checklists</a></p>
+<p class="fine">I built DeskGrid. Examples are made up. DeskGrid is an organization and workflow aid. It is not
+legal, survey, engineering or other professional advice. <a href="../privacy.html">Privacy</a></p>
+</main>
+<script type="module">
+import { startAnalytics } from "../js/analytics.js";
+startAnalytics("g-tracker");
+</script>
+</body>
+</html>
